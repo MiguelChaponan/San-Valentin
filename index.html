@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mi Alexa Simp 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --color-pink: #ff4d6d;
+    --color-dark: #590d22;
+    --paper-color: rgba(255, 255, 255, 0.92);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, #ffccd5, #ffb3c1, #ffc2d1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+#petals {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+#main-container {
+    text-align: center;
+    width: 90%;
+    max-width: 480px;
+    z-index: 10;
+    animation: fadeIn 1.2s ease-out;
+}
+
+.envelope {
+    background: var(--paper-color);
+    backdrop-filter: blur(8px);
+    padding: 45px;
+    border-radius: 25px;
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.25);
+    border: 3px solid rgba(255,255,255,0.8);
+}
+
+h1 {
+    font-family: 'Dancing Script', cursive;
+    color: var(--color-pink);
+    font-size: 2.7rem;
+    margin-bottom: 20px;
+}
+
+p {
+    color: var(--color-dark);
+    line-height: 1.9;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.btn-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+    min-height: 120px;
+}
+
+.btn {
+    padding: 14px 32px;
+    font-size: 1.05rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+#btn-reveal, #btn-si {
+    background-color: var(--color-pink);
+    color: white;
+    box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+}
+
+#btn-reveal:hover {
+    transform: translateX(5px);
+}
+
+#btn-si:hover {
+    transform: scale(1.1);
+}
+
+#btn-no {
+    background-color: #fb6f92;
+    color: white;
+    position: relative;
+}
+
+.question-section { display: none; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    25% { transform: scale(1.05); }
+    40% { transform: scale(1); }
+    60% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.heartbeat {
+    animation: heartbeat 1s infinite;
+}
+
+/* ====== RESPONSIVE PARA CELULAR ====== */
+@media (max-width: 480px) {
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    p {
+        font-size: 1rem;
+    }
+
+    .envelope {
+        padding: 30px;
+    }
+
+    .btn {
+        padding: 12px 25px;
+        font-size: 0.95rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="petals"></canvas>
+
+<div id="main-container">
+    <div id="letter-card" class="envelope">
+        <h1>Para mi Alexa Simp 💖</h1>
+
+        <p>
+            Hay personas que llegan a tu vida sin hacer ruido,
+            y poco a poco se convierten en tu lugar favorito.
+        </p>
+
+        <p>
+            Contigo todo se siente más bonito,
+            más ligero,
+            más real.
+            Como si el mundo tuviera un color distinto cuando estás cerca.
+        </p>
+
+        <p>
+            Y mientras pensaba en lo feliz que me haces…
+            me preguntaba si tú…
+        </p>
+
+        <button class="btn" id="btn-reveal" onclick="revealQuestion()">
+            Continuar →
+        </button>
+    </div>
+
+    <div id="question-card" class="question-section envelope">
+        <h1>¿Quieres ser mi San Valentín? 💖</h1>
+        <div class="btn-container">
+            <button class="btn" id="btn-si" onclick="celebrate()">¡SÍ, CLARO!</button>
+            <button class="btn" id="btn-no" onmouseover="escapar()" ontouchstart="escapar()">No</button>
+        </div>
+    </div>
+</div>
+
+<script>
+function revealQuestion() {
+    document.getElementById('letter-card').style.display = 'none';
+    document.getElementById('question-card').style.display = 'block';
+}
+
+function escapar() {
+    const btnNo = document.getElementById('btn-no');
+    const padding = 20;
+    btnNo.style.position = "fixed";
+
+    const maxX = window.innerWidth - btnNo.offsetWidth - padding;
+    const maxY = window.innerHeight - btnNo.offsetHeight - padding;
+
+    const x = Math.max(padding, Math.random() * maxX);
+    const y = Math.max(padding, Math.random() * maxY);
+
+    btnNo.style.left = x + "px";
+    btnNo.style.top = y + "px";
+}
+
+function celebrate() {
+    document.getElementById('btn-no').style.display = 'none';
+    const container = document.getElementById('question-card');
+    container.classList.add("heartbeat");
+    container.innerHTML = `
+        <h1 style="font-size: 2.5rem;">Sabía que dirías que sí 💖</h1>
+        <p style="font-size: 1.1rem;">
+            Prometo hacerte sentir especial cada día,
+            no solo hoy.
+        </p>
+        <div style="font-size: 2.5rem; margin-top: 20px;">💖💖💖</div>
+    `;
+}
+
+/* Corazones cayendo */
+
+const canvas = document.getElementById("petals");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let hearts = [];
+
+for (let i = 0; i < 35; i++) {
+    hearts.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 15 + 10,
+        speedY: Math.random() * 1 + 0.5,
+        drift: Math.random() * 1 - 0.5
+    });
+}
+
+function drawHeart(x, y, size) {
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.bezierCurveTo(x - size/2, y - size/2,
+                      x - size, y + size/3,
+                      x, y + size);
+    ctx.bezierCurveTo(x + size, y + size/3,
+                      x + size/2, y - size/2,
+                      x, y);
+    ctx.fillStyle = "rgba(255, 77, 109, 0.8)";
+    ctx.fill();
+}
+
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    hearts.forEach(h => {
+        drawHeart(h.x, h.y, h.size);
+        h.y += h.speedY;
+        h.x += h.drift;
+
+        if (h.y > canvas.height) {
+            h.y = -10;
+            h.x = Math.random() * canvas.width;
+        }
+    });
+    requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
